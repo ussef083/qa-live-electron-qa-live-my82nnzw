@@ -1,0 +1,17 @@
+{
+  "name": "qa-vault-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "QA production-like Electron vault app with local auth and notes",
+  "main": "main.js",
+  "scripts": {
+    "start": "node desktop-server.js",
+    "test": "node tests/smoke.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "electron": "^30.0.0"
+  }
+}
