@@ -9,6 +9,8 @@ function createWindow() {
 }
 app.whenReady().then(() => {
   ipcMain.handle("auth:status", () => ({ signedIn: Boolean(sessionToken) }));
+  // TODO(task): add "auth:logout" IPC handler
+
   createWindow();
 });
 app.on("window-all-closed", () => { if (process.platform !== "darwin") app.quit(); });
