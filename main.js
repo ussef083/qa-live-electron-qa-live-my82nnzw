@@ -9,6 +9,10 @@ function createWindow() {
 }
 app.whenReady().then(() => {
   ipcMain.handle("auth:status", () => ({ signedIn: Boolean(sessionToken) }));
+  ipcMain.handle("auth:logout", () => {
+    sessionToken = null;
+    return { signedIn: false };
+  });
   createWindow();
 });
 app.on("window-all-closed", () => { if (process.platform !== "darwin") app.quit(); });
